@@ -1,7 +1,8 @@
 <?php
 session_start();
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol'] !== 'admin') {
-    header("Location: /athoca/login.php");
+    // Quitamos el /athoca/ para que funcione en Render
+    header("Location: /login.php"); 
     exit;
 }
 include '../includes/header.php';
@@ -28,6 +29,7 @@ include '../includes/header.php';
         <a class="btn" href="eventos.php">Administrar</a>
     </div></div>
 </div>
+
 <div class="card"><div class="card-body">
     <h3>🔑 Contraseñas</h3>
     <p>Cambiar la contraseña de cualquier usuario</p>

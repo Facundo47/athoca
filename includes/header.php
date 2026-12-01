@@ -6,7 +6,8 @@ if (session_status() === PHP_SESSION_NONE) session_start();
 <head>
     <meta charset="UTF-8">
     <title>ATHOCA - Servicios</title>
-    <link rel="stylesheet" href="css/estilo.css">
+    <!-- Agregamos la barra / al principio -->
+    <link rel="stylesheet" href="/css/estilo.css">
 </head>
 <body>
 <header>

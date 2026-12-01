@@ -20,8 +20,9 @@ $options = [
 try {
     $conexion = new PDO($dsn, $user, $password, $options);
 } catch (PDOException $e) {
-    // Guardamos el error real en los logs de Render y mostramos uno genérico
+    // Guardamos el error real en los logs de Render
     error_log("Error de conexión a la BD: " . $e->getMessage());
-    die("Error interno del servidor. Revisa los logs de Render.");
+    // Asignamos null para que el resto de la aplicación no rompa de forma fatal
+    $conexion = null;
 }
-// IMPORTANTE: No cerrar con ?> ni dejar espacios en blanco al final
+// IMPORTANTE: No cerrar con ?> 

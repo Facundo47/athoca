@@ -1,7 +1,6 @@
 <?php
 session_start();
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol'] !== 'admin') {
-    // Quitamos el /athoca/ para que funcione en Render
     header("Location: /login.php"); 
     exit;
 }

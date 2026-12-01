@@ -11,12 +11,12 @@ $eventos = $conexion->query("SELECT * FROM eventos WHERE fecha >= CURDATE() ORDE
 // Armar consulta de servicios según búsqueda
 $buscar = $_GET['buscar'] ?? '';
 if ($buscar) {
-    $buscar_escapado = $conexion->real_escape_string($buscar);
+    $buscar_escapado = $conexion->quote("%$buscar%"); // Cambiado a quote para PDO
     $sql = "SELECT s.*, u.nombre, u.whatsapp, u.facebook, u.instagram
             FROM servicios s
             JOIN usuarios u ON s.usuario_id = u.id
-            WHERE s.titulo LIKE '%$buscar_escapado%' 
-               OR s.descripcion LIKE '%$buscar_escapado%'
+            WHERE s.titulo LIKE $buscar_escapado 
+               OR s.descripcion LIKE $buscar_escapado
             ORDER BY s.fecha_publicacion DESC";
     $servicios = $conexion->query($sql);
 } else {
@@ -32,11 +32,11 @@ if ($buscar) {
 <!-- ===== EVENTOS ===== -->
 <h2 class="titulo-seccion">📢 Capacitaciones y Reuniones</h2>
 
-<?php if ($eventos->num_rows === 0): ?>
+<?php if ($eventos->rowCount() === 0): ?>
     <p>No hay eventos programados por el momento.</p>
 <?php else: ?>
     <div class="grid">
-        <?php while ($e = $eventos->fetch_assoc()): ?>
+        <?php while ($e = $eventos->fetch(PDO::FETCH_ASSOC)): ?>
             <div class="card">
                 <!-- Imagen del evento -->
                 <?php if ($e['imagen']): ?>
@@ -66,11 +66,11 @@ if ($buscar) {
     <button type="submit" style="width:auto;padding:10px 20px;">Buscar</button>
 </form>
 
-<?php if ($servicios->num_rows === 0): ?>
+<?php if ($servicios->rowCount() === 0): ?>
     <p>No se encontraron servicios<?= $buscar ? " para \"" . htmlspecialchars($buscar) . "\"" : "" ?>.</p>
 <?php else: ?>
     <div class="grid">
-        <?php while ($s = $servicios->fetch_assoc()): ?>
+        <?php while ($s = $servicios->fetch(PDO::FETCH_ASSOC)): ?>
             <div class="card">
                 <!-- Imagen del servicio -->
                 <?php if ($s['imagen']): ?>

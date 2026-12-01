@@ -6,22 +6,22 @@ if (session_status() === PHP_SESSION_NONE) session_start();
 <head>
     <meta charset="UTF-8">
     <title>ATHOCA - Servicios</title>
-   <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
 <header>
     <h1>🌿 ATHOCA</h1>
     <nav>
-        <a href="/athoca/index.php">Inicio</a>
+        <a href="/index.php">Inicio</a>
         <?php if (isset($_SESSION['usuario_id'])): ?>
-            <a href="/athoca/subir_servicio.php">Subir Servicio</a>
+            <a href="/subir_servicio.php">Subir Servicio</a>
             <?php if ($_SESSION['rol'] === 'admin'): ?>
-                <a href="/athoca/admin/panel.php">Panel Admin</a>
+                <a href="/admin/panel.php">Panel Admin</a>
             <?php endif; ?>
-            <a href="/athoca/logout.php">Salir (<?= $_SESSION['nombre'] ?>)</a>
+            <a href="/logout.php">Salir (<?= $_SESSION['nombre'] ?>)</a>
         <?php else: ?>
-            <a href="/athoca/login.php">Ingresar</a>
-            <a href="/athoca/registro.php">Registrarse</a>
+            <a href="/login.php">Ingresar</a>
+            <a href="/registro.php">Registrarse</a>
         <?php endif; ?>
     </nav>
 </header>

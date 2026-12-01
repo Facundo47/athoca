@@ -17,6 +17,6 @@ if (ini_get("session.use_cookies")) {
 session_destroy();
 
 // Redirigir al inicio
-header("Location: /athoca/index.php");
+header("Location: /index.php");
 exit;  // ⚠️ ESTO ES CLAVE
 ?>

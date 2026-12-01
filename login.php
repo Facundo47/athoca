@@ -8,17 +8,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email']);
     $pass = $_POST['password'];
 
+    // 1. PDO usa prepare() igual, pero execute() recibe el array
     $stmt = $conexion->prepare("SELECT * FROM usuarios WHERE email = ?");
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
-    $res = $stmt->get_result();
+    $stmt->execute([$email]);
+    
+    // 2. PDO usa fetch(PDO::FETCH_ASSOC) en lugar de get_result() y fetch_assoc()
+    $u = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($u = $res->fetch_assoc()) {
+    if ($u) {
         if (password_verify($pass, $u['password'])) {
             $_SESSION['usuario_id'] = $u['id'];
             $_SESSION['nombre'] = $u['nombre'];
             $_SESSION['rol'] = $u['rol'];
-            header("Location: /athoca/index.php");
+            
+            // 3. Quitamos el /athoca/ para que funcione en Render
+            header("Location: /index.php");
             exit;
         }
     }

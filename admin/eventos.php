@@ -15,7 +15,7 @@ if (isset($_POST['eliminar'])) {
     
     // Borrar imagen física si existe
     $res = $conexion->query("SELECT imagen FROM eventos WHERE id = $id");
-    if ($row = $res->fetch_assoc()) {
+    if ($row = $res->fetch(PDO::FETCH_ASSOC)) {
         if ($row['imagen'] && file_exists("../uploads/" . $row['imagen'])) {
             unlink("../uploads/" . $row['imagen']);
         }
@@ -48,7 +48,13 @@ if (isset($_POST['editar'])) {
     }
 
     $stmt = $conexion->prepare("UPDATE eventos SET titulo=?, descripcion=?, fecha=?, hora=?, lugar=?, imagen=? WHERE id=?");
-    $stmt->bind_param("ssssssi", $t,$d,$f,$h,$l,$img,$id);
+    $stmt->bindParam(1, $t);
+    $stmt->bindParam(2, $d);
+    $stmt->bindParam(3, $f);
+    $stmt->bindParam(4, $h);
+    $stmt->bindParam(5, $l);
+    $stmt->bindParam(6, $img);
+    $stmt->bindParam(7, $id, PDO::PARAM_INT);
     
     if ($stmt->execute()) {
         $msg = "<div class='mensaje mensaje-ok'>✅ Evento actualizado correctamente</div>";
@@ -73,7 +79,12 @@ if (isset($_POST['crear'])) {
     }
 
     $stmt = $conexion->prepare("INSERT INTO eventos (titulo,descripcion,fecha,hora,lugar,imagen) VALUES (?,?,?,?,?,?)");
-    $stmt->bind_param("ssssss", $t,$d,$f,$h,$l,$img);
+    $stmt->bindParam(1, $t);
+    $stmt->bindParam(2, $d);
+    $stmt->bindParam(3, $f);
+    $stmt->bindParam(4, $h);
+    $stmt->bindParam(5, $l);
+    $stmt->bindParam(6, $img);
     $stmt->execute();
     $msg = "<div class='mensaje mensaje-ok'>✅ Evento creado</div>";
 }
@@ -82,7 +93,7 @@ if (isset($_POST['crear'])) {
 if (isset($_GET['editar'])) {
     $id = intval($_GET['editar']);
     $res = $conexion->query("SELECT * FROM eventos WHERE id = $id");
-    $editando = $res->fetch_assoc();
+    $editando = $res->fetch(PDO::FETCH_ASSOC);
 }
 
 $eventos = $conexion->query("SELECT * FROM eventos ORDER BY fecha DESC");
@@ -135,11 +146,11 @@ $eventos = $conexion->query("SELECT * FROM eventos ORDER BY fecha DESC");
 <!-- LISTADO CON BOTONES -->
 <h3 class="titulo-seccion">📋 Eventos cargados</h3>
 
-<?php if ($eventos->num_rows === 0): ?>
+<?php if ($eventos->rowCount() === 0): ?>
     <p>No hay eventos cargados todavía.</p>
 <?php else: ?>
     <div class="grid">
-        <?php while ($e = $eventos->fetch_assoc()): ?>
+        <?php while ($e = $eventos->fetch(PDO::FETCH_ASSOC)): ?>
             <div class="card">
                 <!-- MOSTRAR IMAGEN EN EL PANEL -->
                 <?php if ($e['imagen']): ?>

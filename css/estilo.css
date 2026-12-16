@@ -1,3 +1,4 @@
+/* ========== RESET ========== */
 * {
     margin: 0;
     padding: 0;
@@ -8,8 +9,10 @@
 body {
     background: #f0f9f0;
     color: #1a1a1a;
+    line-height: 1.5;
 }
 
+/* ========== HEADER ========== */
 header {
     background: #1b7a3e;
     color: white;
@@ -17,9 +20,12 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap; /* permite que los links bajen si no caben */
+    gap: 10px;
 }
 
 header h1 { font-size: 24px; }
+
 header a {
     color: white;
     text-decoration: none;
@@ -27,28 +33,34 @@ header a {
     padding: 8px 15px;
     background: #2ea050;
     border-radius: 5px;
+    display: inline-block;
 }
 header a:hover { background: #248a43; }
 
+/* ========== CONTENEDOR ========== */
 .contenedor {
     max-width: 1100px;
     margin: 30px auto;
     padding: 0 20px;
 }
 
+/* ========== TITULOS ========== */
 .titulo-seccion {
     color: #1b7a3e;
     border-left: 5px solid #2ea050;
     padding-left: 12px;
     margin: 30px 0 20px;
+    font-size: 20px;
 }
 
+/* ========== GRID ========== */
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 20px;
 }
 
+/* ========== CARDS ========== */
 .card {
     background: white;
     border-radius: 10px;
@@ -65,24 +77,27 @@ header a:hover { background: #248a43; }
 }
 
 .card-body { padding: 15px; }
-.card-body h3 { color: #1b7a3e; margin-bottom: 8px; }
+.card-body h3 { color: #1b7a3e; margin-bottom: 8px; font-size: 18px; }
 .card-body p { font-size: 14px; margin-bottom: 10px; }
 
+/* ========== BOTONES ========== */
 .btn {
     display: inline-block;
     background: #25D366; /* WhatsApp verde */
     color: white;
-    padding: 8px 15px;
+    padding: 10px 15px;
     border-radius: 5px;
     text-decoration: none;
     font-size: 14px;
     margin-right: 5px;
+    margin-bottom: 5px;
 }
 .btn:hover { background: #1da851; }
 
 .btn-azul { background: #1877f2; } /* Facebook */
 .btn-rosa { background: #E1306C; } /* Instagram */
 
+/* ========== FORMULARIOS ========== */
 form {
     background: white;
     padding: 25px;
@@ -101,12 +116,13 @@ form label {
 
 form input, form textarea, form select {
     width: 100%;
-    padding: 10px;
+    padding: 12px;
     border: 2px solid #c8e6c9;
     border-radius: 5px;
-    font-size: 14px;
+    font-size: 16px; /* evita zoom automático en iOS */
 }
-form input:focus, form textarea:focus {
+
+form input:focus, form textarea:focus, form select:focus {
     outline: none;
     border-color: #2ea050;
 }
@@ -115,15 +131,17 @@ form button {
     margin-top: 15px;
     background: #1b7a3e;
     color: white;
-    padding: 12px 25px;
+    padding: 14px 25px;
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 16px;
     width: 100%;
+    font-weight: bold;
 }
 form button:hover { background: #145c2e; }
 
+/* ========== MENSAJES ========== */
 .mensaje {
     padding: 12px;
     border-radius: 5px;
@@ -134,10 +152,140 @@ form button:hover { background: #145c2e; }
 .mensaje-ok { background: #d4edda; color: #155724; }
 .mensaje-error { background: #f8d7da; color: #721c24; }
 
+/* ========== FOOTER ========== */
 footer {
     background: #1b7a3e;
     color: white;
     text-align: center;
     padding: 20px;
     margin-top: 50px;
+}
+
+/* ======================================================
+   RESPONSIVE: TABLETS Y CELULARES
+   ====================================================== */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 768px) {
+    header {
+        padding: 12px 15px;
+        text-align: center;
+        justify-content: center;
+    }
+
+    header h1 {
+        font-size: 20px;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    header a {
+        margin: 4px;
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+
+    .contenedor {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .titulo-seccion {
+        font-size: 18px;
+        margin: 25px 0 15px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 15px;
+    }
+
+    form {
+        padding: 20px;
+        margin: 15px auto;
+    }
+}
+
+/* Celulares pequeños */
+@media (max-width: 480px) {
+    body {
+        font-size: 15px;
+    }
+
+    header {
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    header a {
+        width: 100%;
+        text-align: center;
+        margin: 4px 0;
+        display: block;
+    }
+
+    .contenedor {
+        padding: 0 10px;
+    }
+
+    .titulo-seccion {
+        font-size: 17px;
+        padding-left: 10px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr; /* una sola columna */
+        gap: 15px;
+    }
+
+    .card img {
+        height: 160px;
+    }
+
+    .card-body {
+        padding: 12px;
+    }
+
+    .card-body h3 {
+        font-size: 17px;
+    }
+
+    .card-body p {
+        font-size: 13px;
+    }
+
+    .btn {
+        display: block;
+        text-align: center;
+        width: 100%;
+        margin: 6px 0;
+        padding: 12px;
+    }
+
+    form {
+        padding: 15px;
+        border-radius: 8px;
+        margin: 10px auto;
+        max-width: 100%;
+    }
+
+    form input, form textarea, form select {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    form button {
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    .mensaje {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    footer {
+        padding: 15px;
+        font-size: 14px;
+    }
 }
